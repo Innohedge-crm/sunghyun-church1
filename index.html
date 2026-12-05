@@ -429,6 +429,109 @@ footer{background:linear-gradient(180deg,#0f2444,#081630);}
 .conti-file .ntitle{word-break:break-all;}
 .conti-file .dl{flex-shrink:0;background:var(--primary-light);color:var(--primary-dark);border-radius:8px;padding:0.35rem 0.8rem;font-size:0.85rem;font-weight:700;}
 .conti-file.busy{opacity:0.5;pointer-events:none;}
+
+/* ======================================================
+   메인 화면 v3 — 메뉴 그룹화 + 홈 배치 (배경·팝업은 그대로)
+   ====================================================== */
+/* PC 상단 메뉴 */
+.desktop-nav .dn-links{align-items:center;gap:0.3rem;}
+.desktop-nav .dn-links > a, .desktop-nav .dn-top{font-size:1rem;padding:0.75rem 1.05rem;}
+.dn-group{position:relative;}
+.desktop-nav .dn-top{display:inline-flex;align-items:center;gap:0.45rem;color:rgba(255,255,255,0.85);text-decoration:none;font-weight:500;border-radius:8px;white-space:nowrap;}
+.desktop-nav .dn-top:hover{color:#fff;background:rgba(255,255,255,0.08);}
+.dn-caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:0.7;}
+.dn-group.active > .dn-top{color:var(--gold);}
+.dn-drop{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);min-width:190px;background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);padding:0.45rem;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;}
+.dn-drop::before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px;}
+.dn-group:hover .dn-drop,.dn-group:focus-within .dn-drop{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.desktop-nav .dn-drop a{display:block;color:var(--primary-dark);font-size:0.95rem;font-weight:500;padding:0.65rem 1rem;border-radius:8px;text-decoration:none;}
+.desktop-nav .dn-drop a:hover{background:var(--primary-light);color:var(--primary);}
+.desktop-nav .dn-drop a.active{color:var(--primary);font-weight:700;background:var(--primary-light);}
+.desktop-nav .dn-drop a.active::after{display:none;}
+.desktop-nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* 모바일 메뉴 */
+.mobile-menu{max-height:calc(100vh - 64px - 68px);overflow-y:auto;padding:0.4rem 0 1rem;}
+.mobile-menu .mm-home{font-weight:700;}
+.mm-group{display:grid;grid-template-columns:1fr 1fr;padding:0.3rem 1rem 0.5rem;border-top:0.5px solid rgba(255,255,255,0.12);}
+.mm-label{grid-column:1/-1;color:var(--gold);font-size:0.82rem;font-weight:700;padding:0.8rem 0.8rem 0.2rem;}
+.mobile-menu .mm-group a{border-bottom:none;padding:0.75rem 0.8rem;font-size:1.02rem;border-radius:8px;}
+.mobile-menu .mm-tel{color:var(--gold);}
+
+/* 바로가기 띠 */
+.home-quick{display:none;}
+@media (min-width:1000px){
+  .home-quick{display:block;position:relative;z-index:5;margin-top:-3.2rem;padding:0 2rem;}
+  .hq-inner{max-width:var(--maxw);margin:0 auto;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;}
+  .hq-item{display:flex;flex-direction:column;gap:0.2rem;padding:1.4rem 1.6rem;text-decoration:none;border-left:1px solid var(--border);transition:background .2s;}
+  .hq-item:first-child{border-left:none;}
+  .hq-item b{color:var(--primary-dark);font-size:1.08rem;font-family:'Noto Serif KR',serif;}
+  .hq-item span{color:var(--text-muted);font-size:0.88rem;font-weight:500;}
+  .hq-item:hover{background:var(--primary-light);}
+  .hq-item:hover b{color:var(--primary);}
+  .hq-item:focus-visible{outline:2px solid var(--primary);outline-offset:-4px;}
+}
+
+/* 이번 주: 설교 + 공지 */
+.col-head{margin-bottom:1.3rem;}
+.col-head h2{font-family:'Noto Serif KR',serif;font-size:1.45rem;font-weight:700;color:var(--primary-dark);}
+.col-head .bar{width:56px;height:4px;border-radius:2px;margin-top:0.55rem;background:linear-gradient(90deg,#9e1c2c,#e2bd5a,#1f6b3a);}
+.hw-grid{display:grid;gap:3rem;}
+.home-week .sermon-feature{max-width:none;margin:0;}
+.home-week .sermon-feature .meta{text-align:left;}
+.home-week .sermon-feature > div[style*="text-align:center"]{text-align:left !important;}
+.home-week .home-notice-grid{max-width:none;margin:0;}
+.hw-more{display:inline-block;margin-top:1.3rem;}
+
+/* 예배 시간 */
+.ht-grid{display:grid;gap:1.2rem;max-width:980px;margin:0 auto;}
+.ht-sunday{display:flex;flex-direction:column;background:linear-gradient(160deg,#14305a 0%,#0b1c38 100%);color:#fff;border-radius:18px;padding:1.8rem 1.5rem;box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+.ht-sunday::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,243,196,0.22),rgba(255,243,196,0) 70%);}
+.ht-sunday h3,.ht-week h3{font-family:'Noto Serif KR',serif;font-size:1.3rem;font-weight:700;}
+.ht-place{color:rgba(255,255,255,0.65);font-size:0.9rem;}
+.ht-sun-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.3rem;flex:1;align-items:center;}
+.ht-sun-list li{display:flex;flex-direction:column;align-items:center;padding:0.4rem 0;border-left:1px solid rgba(226,189,90,0.35);}
+.ht-sun-list li:first-child{border-left:none;}
+.ht-sun-list .ht-name{color:#f1d98a;font-weight:700;font-size:0.95rem;}
+.ht-sun-list .ht-time{font-family:'Noto Serif KR',serif;font-size:2.1rem;font-weight:700;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums;}
+.ht-sun-list .ht-ampm{color:rgba(255,255,255,0.7);font-size:0.88rem;}
+.ht-week{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.5rem;box-shadow:var(--shadow-sm);}
+.ht-week h3{color:var(--primary-dark);margin-bottom:0.5rem;}
+.ht-week-list{list-style:none;margin-bottom:1.2rem;}
+.ht-week-list li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n t" "d t";padding:0.85rem 0;border-bottom:1px solid var(--border);}
+.ht-week-list .ht-name{grid-area:n;font-weight:700;color:var(--primary-dark);}
+.ht-week-list .ht-day{grid-area:d;font-size:0.88rem;color:var(--text-muted);font-weight:500;}
+.ht-week-list .ht-wtime{grid-area:t;align-self:center;font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.15rem;color:var(--primary);font-variant-numeric:tabular-nums;}
+
+/* 처음 오시는 분 */
+.home-visit{background:#fdfdfb;}
+.hv-grid{display:grid;gap:1.6rem;max-width:980px;margin:0 auto;align-items:center;}
+.hv-text h2{font-family:'Noto Serif KR',serif;font-size:1.3rem;line-height:1.6;word-break:keep-all;font-weight:700;color:var(--primary-dark);margin-bottom:0.6rem;}
+.hv-text p{color:var(--text-muted);font-size:1rem;line-height:1.9;font-weight:500;}
+.hv-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:var(--shadow-sm);}
+.hv-card dl > div{display:flex;gap:1rem;padding:0.6rem 0;border-bottom:1px solid var(--border);}
+.hv-card dt{min-width:3rem;color:var(--text-muted);font-weight:700;font-size:0.9rem;padding-top:2px;}
+.hv-card dd{font-weight:500;line-height:1.6;}
+.hv-card dd small{color:var(--text-muted);font-size:0.85rem;}
+.hv-card dd a{color:var(--primary);font-weight:700;text-decoration:none;}
+.hv-btns{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:1.1rem;}
+.hv-btn{display:block;text-align:center;padding:0.85rem;border-radius:12px;font-weight:700;font-size:0.98rem;text-decoration:none;border:1.5px solid var(--primary-dark);color:var(--primary-dark);}
+.hv-btn.primary{background:var(--primary-dark);color:#fff;}
+.hv-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+@media (min-width:1000px){
+  .home-week{padding-top:4.5rem;}
+  .hw-grid{grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:start;}
+  .hw-sermon{position:sticky;top:100px;}
+  .col-head h2{font-size:1.7rem;}
+  .ht-grid{grid-template-columns:1.15fr 1fr;gap:1.6rem;}
+  .ht-sunday{padding:2.4rem 2.2rem;}
+  .ht-sun-list .ht-time{font-size:2.8rem;}
+  .ht-week{padding:2.2rem 2.2rem;}
+  .hv-grid{grid-template-columns:1fr 1fr;gap:3rem;}
+  .hv-text h2{font-size:1.55rem;}
+  .hv-card{padding:2rem 2.2rem;}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3M8X94N12"></script>
@@ -470,31 +573,51 @@ function numberedNotice(t){
         <span>SUNGHYUN CHURCH · SINCE 1980</span>
       </div>
     </div>
-    <nav class="dn-links">
-      <a onclick="showPage('about')" id="d-about">교회소개</a>
-      <a onclick="showPage('pastor')" id="d-pastor">목회자소개</a>
-      <a onclick="showPage('worship')" id="d-worship">예배안내</a>
-      <a onclick="showPage('notice')" id="d-notice">공지·중보기도</a>
-      <a onclick="showPage('sermon')" id="d-sermon">설교영상</a>
-      <a onclick="showPage('bulletin')" id="d-bulletin">주보</a>
-      <a onclick="showPage('conti')" id="d-conti">찬양콘티</a>
-      <a onclick="showPage('map')" id="d-map">오시는길</a>
-      <a onclick="showPage('offering')" id="d-offering">헌금안내</a>
+    <nav class="dn-links" aria-label="주 메뉴">
+      <div class="dn-group">
+        <a href="#" class="dn-top" onclick="showPage('about');return false;" aria-haspopup="true">교회소개<i class="dn-caret" aria-hidden="true"></i></a>
+        <div class="dn-drop">
+          <a href="#" id="d-about" onclick="showPage('about');return false;">교회소개</a>
+          <a href="#" id="d-pastor" onclick="showPage('pastor');return false;">목회자 · 운영위원회</a>
+        </div>
+      </div>
+      <div class="dn-group">
+        <a href="#" class="dn-top" onclick="showPage('worship');return false;" aria-haspopup="true">예배·말씀<i class="dn-caret" aria-hidden="true"></i></a>
+        <div class="dn-drop">
+          <a href="#" id="d-worship" onclick="showPage('worship');return false;">예배안내</a>
+          <a href="#" id="d-sermon" onclick="showPage('sermon');return false;">설교영상</a>
+          <a href="#" id="d-bulletin" onclick="showPage('bulletin');return false;">주보</a>
+          <a href="#" id="d-conti" onclick="showPage('conti');return false;">찬양콘티</a>
+        </div>
+      </div>
+      <a href="#" id="d-notice" onclick="showPage('notice');return false;">공지·중보기도</a>
+      <a href="#" id="d-map" onclick="showPage('map');return false;">오시는길</a>
     </nav>
+    <a href="#" class="dn-cta" id="d-offering" onclick="showPage('offering');return false;">헌금안내</a>
   </div>
 </div>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a onclick="showPage('home')" id="m-home" class="active">🏠 홈</a>
-  <a onclick="showPage('about')" id="m-about">✝ 교회소개</a>
-  <a onclick="showPage('pastor')" id="m-pastor">👤 목회자 소개</a>
-  <a onclick="showPage('worship')" id="m-worship">🕊 예배안내</a>
-  <a onclick="showPage('notice')" id="m-notice">📢 공지사항/중보기도</a>
-  <a onclick="showPage('sermon')" id="m-sermon">▶ 설교영상</a>
-  <a onclick="showPage('bulletin')" id="m-bulletin">📄 주보</a>
-  <a onclick="showPage('conti')" id="m-conti">🎵 찬양콘티</a>
-  <a onclick="showPage('map')" id="m-map">📍 오시는길</a>
-  <a onclick="showPage('offering')" id="m-offering">🙏 헌금안내</a>
+  <a onclick="showPage('home')" id="m-home" class="active mm-home">홈으로</a>
+  <div class="mm-group">
+    <p class="mm-label">교회</p>
+    <a onclick="showPage('about')" id="m-about">교회소개</a>
+    <a onclick="showPage('pastor')" id="m-pastor">목회자 · 운영위</a>
+  </div>
+  <div class="mm-group">
+    <p class="mm-label">예배와 말씀</p>
+    <a onclick="showPage('worship')" id="m-worship">예배안내</a>
+    <a onclick="showPage('sermon')" id="m-sermon">설교영상</a>
+    <a onclick="showPage('bulletin')" id="m-bulletin">주보</a>
+    <a onclick="showPage('conti')" id="m-conti">찬양콘티</a>
+  </div>
+  <div class="mm-group">
+    <p class="mm-label">소식과 섬김</p>
+    <a onclick="showPage('notice')" id="m-notice">공지·중보기도</a>
+    <a onclick="showPage('offering')" id="m-offering">헌금안내</a>
+    <a onclick="showPage('map')" id="m-map">오시는길</a>
+    <a href="tel:02-593-3909" class="mm-tel">전화 문의</a>
+  </div>
 </div>
 
 <!-- HOME -->
@@ -525,13 +648,25 @@ function numberedNotice(t){
     </div>
   </div>
 
-  <section>
-<div class="container">
-    <div class="section-head"><h2>최근 주일 설교</h2><div class="bar"></div><p>가장 최근 주일 말씀을 함께 나눕니다</p></div>
-    <div class="sermon-feature" id="home-sermon-feature">
-      <p style="text-align:center;color:var(--text-muted);">불러오는 중...</p>
+  <!-- 바로가기 띠 (PC 전용 · 모바일은 하단 메뉴가 같은 역할) -->
+  <div class="home-quick" aria-label="바로가기">
+    <div class="hq-inner">
+      <a href="#" class="hq-item" onclick="showPage('worship');return false;"><b>예배 시간</b><span>주일 9시 · 11시 · 오후 2시</span></a>
+      <a href="#" class="hq-item" onclick="showPage('sermon');return false;"><b>설교영상</b><span>지난 주일 말씀 다시 듣기</span></a>
+      <a href="#" class="hq-item" onclick="showPage('bulletin');return false;"><b>이번 주 주보</b><span>예배 순서와 광고</span></a>
+      <a href="#" class="hq-item" onclick="showPage('map');return false;"><b>오시는 길</b><span>동작대로 35길 14 · 이수역 인근</span></a>
     </div>
+  </div>
 
+  <!-- 이번 주: 설교 + 공지 -->
+  <section class="home-week">
+  <div class="container">
+    <div class="hw-grid">
+      <div class="hw-col hw-sermon">
+        <div class="col-head"><h2>최근 주일 설교</h2><div class="bar"></div></div>
+        <div class="sermon-feature" id="home-sermon-feature">
+          <p style="color:var(--text-muted);">불러오는 중...</p>
+        </div>
     <script>
 (async function() {
   const API_KEY = 'AIzaSyDLoOfQ8uqPQIzCK5qWBx-jRcXHABW4gv4';
@@ -594,30 +729,12 @@ function numberedNotice(t){
   }
 })();
 </script>
-  </div>
-</section>
-
-  <section class="alt">
-<div class="container">
-    <div class="section-head"><h2>예배 시간</h2><div class="bar"></div></div>
-    <div class="quick-grid">
-      <div class="quick-card"><span class="icon">🕊</span><h3>주일 1부</h3><p>매주 주일<br>오전 9:00</p></div>
-      <div class="quick-card"><span class="icon">🕊</span><h3>주일 2부</h3><p>매주 주일<br>오전 11:00</p></div>
-      <div class="quick-card"><span class="icon">🕊</span><h3>주일 3부</h3><p>매주 주일<br>오후 2:00</p></div>
-      <div class="quick-card"><span class="icon">📖</span><h3>수요 예배</h3><p>매주 수요일<br>저녁 7:30</p></div>
-      <div class="quick-card"><span class="icon">🙏</span><h3>금요 기도회</h3><p>매주 금요일<br>저녁 8:30</p></div>
-      <div class="quick-card"><span class="icon">✝️</span><h3>새벽 기도회</h3><p>매일 월~금<br>오전 5:30</p></div>
-    </div>
-  </div>
-</section>
-
-  <section>
-<div class="container">
-    <div class="section-head"><h2>공지사항 · 중보기도</h2><div class="bar"></div><p>이번 주 광고와 함께 기도할 제목입니다</p></div>
-    <div class="home-notice-grid" id="home-notice-full">
-      <p style="text-align:center;color:var(--text-muted);">불러오는 중...</p>
-    </div>
-
+      </div>
+      <div class="hw-col hw-notice">
+        <div class="col-head"><h2>공지사항 · 중보기도</h2><div class="bar"></div></div>
+        <div class="home-notice-grid" id="home-notice-full">
+          <p style="color:var(--text-muted);">불러오는 중...</p>
+        </div>
     <script>
 (async function() {
   const API_KEY = 'AIzaSyDLoOfQ8uqPQIzCK5qWBx-jRcXHABW4gv4';
@@ -653,11 +770,60 @@ function numberedNotice(t){
   }
 })();
 </script>
-    <div style="text-align:center;margin-top:1.6rem;">
-      <a onclick="showPage('notice')" class="more">전체 공지사항 · 중보기도 보기 →</a>
+        <a onclick="showPage('notice')" class="more hw-more">전체 공지사항 · 중보기도 보기</a>
+      </div>
     </div>
   </div>
-</section>
+  </section>
+
+  <!-- 예배 시간 -->
+  <section class="alt home-times">
+  <div class="container">
+    <div class="section-head"><h2>예배 시간</h2><div class="bar"></div></div>
+    <div class="ht-grid">
+      <div class="ht-sunday">
+        <h3>주일 예배</h3>
+        <p class="ht-place">본당</p>
+        <ul class="ht-sun-list">
+          <li><span class="ht-name">1부</span><span class="ht-time">9:00</span><span class="ht-ampm">오전</span></li>
+          <li><span class="ht-name">2부</span><span class="ht-time">11:00</span><span class="ht-ampm">오전</span></li>
+          <li><span class="ht-name">3부</span><span class="ht-time">2:00</span><span class="ht-ampm">오후</span></li>
+        </ul>
+      </div>
+      <div class="ht-week">
+        <h3>주중 예배</h3>
+        <ul class="ht-week-list">
+          <li><span class="ht-name">수요예배</span><span class="ht-day">수요일</span><span class="ht-wtime">저녁 7:30</span></li>
+          <li><span class="ht-name">금요기도회</span><span class="ht-day">금요일</span><span class="ht-wtime">저녁 8:30</span></li>
+          <li><span class="ht-name">새벽기도회</span><span class="ht-day">월~금 · 소예배실</span><span class="ht-wtime">오전 5:30</span></li>
+        </ul>
+        <a onclick="showPage('worship')" class="more">예배 안내 자세히 보기</a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 처음 오시는 분 -->
+  <section class="home-visit">
+  <div class="container">
+    <div class="hv-grid">
+      <div class="hv-text">
+        <h2>성현교회 홈페이지와 교회를 방문하시는 모든 분들을 주님의 이름으로 환영합니다</h2>
+        <p>예배 시간에 편하게 오셔서 함께 예배드리세요.<br>궁금한 점은 교회 사무실로 연락 주시면 안내해 드립니다.</p>
+      </div>
+      <div class="hv-card">
+        <dl>
+          <div><dt>주소</dt><dd>서울시 동작구 동작대로 35길 14<br><small>이수역 인근 · 사당동</small></dd></div>
+          <div><dt>전화</dt><dd><a href="tel:02-593-3909">02-593-3909</a></dd></div>
+        </dl>
+        <div class="hv-btns">
+          <a href="#" class="hv-btn primary" onclick="showPage('map');return false;">오시는 길 보기</a>
+          <a href="tel:02-593-3909" class="hv-btn">전화하기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
 </div>
 
 <!-- ABOUT -->
@@ -693,12 +859,11 @@ function numberedNotice(t){
         <div class="pastor-name"><h3>이장형 목사</h3><div class="role">설교목사</div></div>
       </div>
       <div class="pastor-info"><ul>
-        <li>현) 성현교회 목사</li>
-        <li>현) 실천신대원 객원교수</li>
-        <li>전) 백석대학교 기독윤리학 교수</li>
-        <li>전) 백석대학교회(청수) 담임목사</li>
-        <li>장신대 목회학석사</li>
-        <li>숭실대 철학박사</li>
+        <li>장로회신학대학교 신대원(M.Div.)</li>
+        <li>숭실대학교 대학원(Ph.D.)</li>
+        <li>대한예수교장로회(통합) 목사안수</li>
+        <li>전 백석대학교 기독윤리학 교수</li>
+        <li>현 실천신학대학원대학교 객원교수</li>
       </ul></div>
     </div>
   </div>
@@ -1144,6 +1309,9 @@ function showPage(id){
   if(document.getElementById('m-'+id)) document.getElementById('m-'+id).classList.add('active');
   if(document.getElementById('b-'+id)) document.getElementById('b-'+id).classList.add('active');
   if(document.getElementById('d-'+id)) document.getElementById('d-'+id).classList.add('active');
+  document.querySelectorAll('.dn-group').forEach(g=>g.classList.remove('active'));
+  var dl=document.getElementById('d-'+id); if(dl&&dl.closest('.dn-group')) dl.closest('.dn-group').classList.add('active');
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.dn-group')) document.activeElement.blur();
   document.getElementById('mobileMenu').classList.remove('open');
   document.getElementById('hamburger').classList.remove('open');
   window.scrollTo({top:0,behavior:'smooth'});
