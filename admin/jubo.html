@@ -844,7 +844,7 @@ const FIXED = [
   { sec: '주중 · 안내' },
   { k: 'account_info', l: '온라인 헌금 계좌', ph: '새마을금고 9002-1981-2476-7 성현교회' },
   { k: 'dawn_schedule', l: '새벽기도회', half: 1, ph: '월~금 오전 5:30 · 소예배실(지하1층)' }, { k: 'dawn_preacher', l: '새벽기도회 인도', half: 1, ph: '이장형 목사' },
-  { k: 'ss_time', l: '주일학교 예배', half: 1, ph: '주일 오후 1:00' }, { k: 'ss_head', l: '주일학교 예배부장', half: 1 },
+  { k: 'ss_time', l: '주일학교 예배', half: 1, ph: '주일 오후 1:00' }, { k: 'ss_head', l: '주일학교 예배 담당', half: 1 },
   { sec: '함께 나눠요' },
   { k: 'missions', l: '선교하는 곳 — 한 줄에 하나, "지역 - 이름"', t: 'ta', rows: 3 },
   { k: 'support_orgs', l: '후원단체 — 한 줄에 하나, "단체명 - 설명"', t: 'ta', rows: 3 },
@@ -1056,7 +1056,7 @@ function render() {
       <div class="h-sub" style="font-size:14px;margin:10px 0 2px">새벽기도회 / 주일학교</div>
       ${v.hasWolsak ? `<div class="row" style="font-size:14px"><span class="k">${esc(v.wolsakLabel)}</span><span style="flex:1;text-align:center;font-weight:600">${esc(v.wolsakScripture)}</span><span class="v">${esc(v.wolsakPreacher)}</span></div>` : ''}
       <div class="row" style="font-size:14px"><span class="k">새벽기도회</span><span style="flex:1;text-align:center;font-weight:600">${esc(v.dawnSchedule)}</span><span class="v">${esc(v.dawnPreacher)}</span></div>
-      ${row('주일학교 예배', v.ssTime, 14)}${row('주일학교 예배부장', v.ssHead, 14)}
+      <div class="row" style="font-size:14px"><span class="k">주일학교 예배</span><span style="flex:1;text-align:center;font-weight:600">${esc(v.ssTime)}</span><span class="v">${esc(v.ssHead)}</span></div>
     </div>
     <div style="text-align:center;margin:calc(20px + 0.3cm) 0 3px"><span style="font-size:15px;font-weight:600;color:var(--color-text);display:inline-block;padding-bottom:4px;border-bottom:3px solid var(--color-accent)">대표기도자 (1부 · 2부)</span></div>
     <table class="table" style="font-size:14px;width:auto;display:inline-table;margin:0 auto">
