@@ -110,7 +110,7 @@ main{display:grid;grid-template-columns:minmax(560px,42%) 1fr;min-height:0}
 .jubo .h-sub{font-size:12.5px;font-weight:600;color:var(--color-accent-700);margin:8px 0 2px}
 .jubo .day{display:flex;gap:6px;font-size:11px;line-height:1.35;margin-bottom:1px}
 .jubo .day b{flex:none;width:16px;color:var(--color-accent-700)}
-.jubo .pastor-photo{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top center}
+.jubo .pastor-photo{width:86px;height:86px;border-radius:50%;background-size:cover;background-position:center top;background-repeat:no-repeat;flex:none}
 .jubo.page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%}
 .jubo .logo{width:170px;height:104px;object-fit:contain}
 
@@ -1012,8 +1012,8 @@ function render() {
     <img src="${IMG.wreath}" alt="항상 기뻐하라 쉬지말고 기도하라 범사에 감사하라" style="width:260px;height:auto;margin:30px 0 8px">
     <div style="display:flex;gap:20px;width:100%;margin-top:auto;margin-bottom:16px">
       ${(() => { const ps = [[IMG.pastor1, v.pastor1Name, v.pastor1Bio], [IMG.pastor2, v.pastor2Name, v.pastor2Bio]].filter(p => String(p[1] || '').trim());
-        if (ps.length === 1) { const [src, nm, bio] = ps[0]; return `<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:26px"><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><div style="font-weight:700;font-size:12.5px;color:var(--color-neutral-700);letter-spacing:1px">목회자 소개</div><img class="pastor-photo halftone" src="${src}" alt="${esc(nm)}"><div style="font-weight:700;font-size:13px">${esc(nm)}</div></div><div style="font-size:11px;line-height:1.65;text-align:left;color:var(--color-neutral-700)">${lines(bio).map(esc).join('<br>')}</div></div>`; }
-        return ps.map(([src, nm, bio]) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><img class="pastor-photo halftone" src="${src}" alt="${esc(nm)}"><div style="font-weight:600;font-size:12.5px">${esc(nm)}</div><div style="font-size:10.5px;line-height:1.4;text-align:left;color:var(--color-neutral-700)">${lines(bio).map(esc).join('<br>')}</div></div>`).join(''); })()}
+        if (ps.length === 1) { const [src, nm, bio] = ps[0]; return `<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:26px"><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><div style="font-weight:700;font-size:12.5px;color:var(--color-neutral-700);letter-spacing:1px">목회자 소개</div><div class="pastor-photo halftone" role="img" aria-label="${esc(nm)}" style="background-image:url('${src}')"></div><div style="font-weight:700;font-size:13px">${esc(nm)}</div></div><div style="font-size:11px;line-height:1.65;text-align:left;color:var(--color-neutral-700)">${lines(bio).map(esc).join('<br>')}</div></div>`; }
+        return ps.map(([src, nm, bio]) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div class="pastor-photo halftone" role="img" aria-label="${esc(nm)}" style="background-image:url('${src}')"></div><div style="font-weight:600;font-size:12.5px">${esc(nm)}</div><div style="font-size:10.5px;line-height:1.4;text-align:left;color:var(--color-neutral-700)">${lines(bio).map(esc).join('<br>')}</div></div>`).join(''); })()}
     </div>
     <p style="padding-top:8px;font-size:12.5px;font-weight:700;color:var(--color-neutral-700);line-height:1.4;margin:0">${esc(v.churchFooter)}</p>
   </div>`;
