@@ -758,7 +758,14 @@ function bumpIssue(s) { const m = String(s || '').match(/^(.*?)(\d+)(호?)\s*$/)
 const LS_KEY = 'shjubo.v1';
 let DATA = null;
 function emptyWeek() { return { issue: '', special_day: '', verse_ref: '', verse_text: '', rep_prayer_1: '', rep_prayer_2: '', praise_hymn: '', praise_hymn_title: '', responsive: '', hymn: '', hymn_title: '', scripture: '', choir_1: '', choir_1_title: '', choir_2: '찬양대', sermon_title: '', preacher: '', offering_hymn: '', offering_hymn_title: '', p3_scripture: '', p3_sermon_title: '', p3_preacher: '', p3_offering: '', p3_offering_title: '', p3_prayer_leader: '', wed_scripture: '', wed_title: '', wed_preacher: '', fri_scripture: '', fri_title: '', fri_preacher: '', notices: '', ref_verses: '', p3_ref_verses: '', p3_points: [] }; }
-function emptyMonth(ym) { return { monthly_prayer: sundaysOf(ym).map(d => ({ date: d, p1: '', p2: '' })), birthdays: '', wolsak_label: '', wolsak_scripture: '', wolsak_preacher: '' }; }
+// 2027 대표기도 순서 (2026-12-11 확정본) — 새 주차·새 달을 만들 때 자동으로 들어갑니다
+const PRAYER_PLAN = {'2027-01-03':['배동례','고명길'],'2027-01-10':['김명자','김광헌'],'2027-01-17':['곽정순','문상재'],'2027-01-24':['고인숙','김정수'],'2027-01-31':['김광헌','백정록'],'2027-02-07':['조경숙','신운식'],'2027-02-14':['박숙','박동진'],'2027-02-21':['조경숙','김광헌'],'2027-02-28':['박숙','고명길'],'2027-03-07':['김현옥','문상재'],'2027-03-14':['고인숙','김정수'],'2027-03-21':['이명은','백정록'],'2027-03-28':['고인숙','신운식'],'2027-04-04':['강정미','박동진'],'2027-04-11':['김명남','김광헌'],'2027-04-18':['김향화','고명길'],'2027-04-25':['김미숙','문상재'],'2027-05-02':['김순희','김정수'],'2027-05-09':['김순자','백정록'],'2027-05-16':['고명길','신운식'],'2027-05-23':['김순희','박동진'],'2027-05-30':['김순자','김광헌'],'2027-06-06':['배동례','고명길'],'2027-06-13':['김명자','문상재'],'2027-06-20':['곽정순','김정수'],'2027-06-27':['고인숙','백정록'],'2027-07-04':['조경숙','신운식'],'2027-07-11':['박숙','박동진'],'2027-07-18':['조경숙','김광헌'],'2027-07-25':['박숙','고명길'],'2027-08-01':['김현옥','문상재'],'2027-08-08':['고인숙','김정수'],'2027-08-15':['이명은','백정록'],'2027-08-22':['고명길','신운식'],'2027-08-29':['김현옥','박동진'],'2027-09-05':['강정미','김광헌'],'2027-09-12':['김명남','고명길'],'2027-09-19':['김향화','문상재'],'2027-09-26':['김미숙','김정수'],'2027-10-03':['김순희','백정록'],'2027-10-10':['김순자','신운식'],'2027-10-17':['고명길','박동진'],'2027-10-24':['김순희','고명길'],'2027-10-31':['김광헌','김광헌'],'2027-11-07':['배동례','문상재'],'2027-11-14':['김명자','김정수'],'2027-11-21':['곽정순','백정록'],'2027-11-28':['고인숙','신운식'],'2027-12-05':['조경숙','박동진'],'2027-12-12':['박숙','김광헌'],'2027-12-19':['조경숙','고명길'],'2027-12-26':['박숙','문상재']};
+const DEFAULT_PRAYER_TITLES = '강정미 권사\n김명남 권사\n김향화 권사\n김미숙 집사\n고인숙 권사\n박동진 장로\n김광헌 장로\n고명길 장로\n문상재 장로';
+function prayerTitleMap() { const m = {}; lines((DATA.fixed || {}).prayer_titles ?? DEFAULT_PRAYER_TITLES).forEach(l => { const p = l.trim().split(/\s+/); if (p.length >= 2) m[p[0]] = p.slice(1).join(' '); }); return m; }
+function withTitle(n) { if (!n) return ''; const t = prayerTitleMap()[n]; return t ? n + ' ' + t : n; }
+function planFor(iso) { const p = PRAYER_PLAN[iso]; return p ? p.map(withTitle) : null; }
+function migrateTitles() { const f = DATA.fixed || (DATA.fixed = {}); if (f.prayer_titles != null) return false; f.prayer_titles = DEFAULT_PRAYER_TITLES; return true; }
+function emptyMonth(ym) { return { monthly_prayer: sundaysOf(ym).map(d => { const pl = planFor(ym + '-' + pad(+d.match(/(\d+)일/)[1])) || ['', '']; return { date: d, p1: pl[0], p2: pl[1] }; }), birthdays: '', wolsak_label: '', wolsak_scripture: '', wolsak_preacher: '' }; }
 // 한 번만 적용하는 데이터 고침: 새벽기도회 인도자 최태환 목사 → 이장형 목사 (2026-11 사임)
 function migrateData() {
   const f = DATA.fixed || (DATA.fixed = {});
@@ -786,7 +793,7 @@ function load() {
   if (!pick) pick = { v: 1, weeks: {}, months: {}, fixed: {}, hymns: {} };
   DATA = pick; DATA.weeks = DATA.weeks || {}; DATA.months = DATA.months || {}; DATA.fixed = DATA.fixed || {}; DATA.hymns = DATA.hymns || {};
   if (!DATA.current || !DATA.weeks[DATA.current]) DATA.current = Object.keys(DATA.weeks).sort().pop() || null;
-  if (migrateData() | migratePastor()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
+  if (migrateData() | migratePastor() | migrateTitles()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
   setStatus('불러옴: ' + src + (pick.savedAt ? ' (' + pick.savedAt.slice(0, 16).replace('T', ' ') + ')' : ''));
 }
 let saveT = null;
@@ -845,6 +852,7 @@ const FIXED = [
   { k: 'account_info', l: '온라인 헌금 계좌', ph: '새마을금고 9002-1981-2476-7 성현교회' },
   { k: 'dawn_schedule', l: '새벽기도회', half: 1, ph: '월~금 오전 5:30 · 소예배실(지하1층)' }, { k: 'dawn_preacher', l: '새벽기도회 인도', half: 1, ph: '이장형 목사' },
   { k: 'ss_time', l: '주일학교 예배', half: 1, ph: '주일 오후 1:00' }, { k: 'ss_head', l: '주일학교 예배 담당', half: 1 },
+  { k: 'prayer_titles', l: '대표기도자 직분 — 한 줄에 「이름 직분」 (2027 대표기도 순서에 자동으로 붙습니다)', t: 'ta', rows: 5, ph: '김향화 권사' },
   { sec: '함께 나눠요' },
   { k: 'missions', l: '선교하는 곳 — 한 줄에 하나, "지역 - 이름"', t: 'ta', rows: 3 },
   { k: 'support_orgs', l: '후원단체 — 한 줄에 하나, "단체명 - 설명"', t: 'ta', rows: 3 },
@@ -1087,6 +1095,7 @@ function newWeek() {
   if (DATA.weeks[k]) { DATA.current = k; refresh(); return; }
   const base = latest ? JSON.parse(JSON.stringify(DATA.weeks[latest])) : emptyWeek();
   Object.assign(base, { issue: bumpIssue(base.issue), special_day: '', verse_text: '', ref_verses: '', p3_ref_verses: '', p3_points: [] });
+  const pl = planFor(k); if (pl) { base.rep_prayer_1 = pl[0]; base.rep_prayer_2 = pl[1]; }
   DATA.weeks[k] = base; DATA.current = k; M(); save(true); refresh(); showTab('weekly');
 }
 function delWeek() {
@@ -1459,7 +1468,7 @@ async function serverInit() {
         serverRev = res.rev; srvReady = true; await serverSave(); return;
       }
       adopt(res.data, res.rev); srvReady = true;
-      if (migrateData() | migratePastor()) { save(); refresh(); }
+      if (migrateData() | migratePastor() | migrateTitles()) { save(); refresh(); }
       setStatus('서버에서 불러옴 · ' + (res.savedAt ? res.savedAt.slice(5, 16).replace('T', ' ') : '') + ' 저장분', true);
     } else {
       serverRev = res.rev || ''; srvReady = true;       // 서버가 비어 있으면 지금 내용을 처음 올린다
