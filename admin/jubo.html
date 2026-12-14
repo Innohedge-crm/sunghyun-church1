@@ -1052,7 +1052,6 @@ function render() {
   $('#pageIn').style.background = 'var(--color-accent-700)';
   $('#pageIn').innerHTML = `
   <div class="col" style="gap:2px;padding-right:calc(26px + 0.5cm);padding-bottom:2px;border:1px solid var(--color-neutral-400);margin:12px;height:calc(100% - 24px);background:#fff;position:relative">
-    <img src="${IMG.grapes}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.05;pointer-events:none">
     <div style="text-align:center;margin-bottom:4px"><h6 class="col-title" style="font-size:21px;margin:0;display:inline-block;padding-bottom:4px;border-bottom:3px solid var(--color-accent)">주일 예배 순서</h6></div>
     ${divider('1부(오전 9시) · 2부(오전 11시)')}
     <div style="border:1px solid var(--color-neutral-400);padding:8px calc(10px + 0.5cm) 8px calc(10px + 0.3cm);display:flex;flex-direction:column;gap:2px;margin-right:-0.5cm">
@@ -1073,7 +1072,6 @@ function render() {
     <p style="margin-top:2px;padding-top:2px;font-size:13.5px;color:var(--color-neutral-700);text-align:center">온라인 헌금 안내 · ${esc(v.accountInfo)}</p>
   </div>
   <div class="col" style="gap:6px;padding-left:calc(26px + 0.2cm);padding-right:calc(26px + 0.2cm);border:1px solid var(--color-neutral-400);margin:12px;height:calc(100% - 24px);background:#fff;position:relative">
-    <img src="${IMG.grapes}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.05;pointer-events:none">
     <div style="text-align:center;margin-bottom:4px"><h6 class="col-title" style="font-size:21px;margin:0;display:inline-block;padding-bottom:4px;border-bottom:3px solid var(--color-accent)">주중 예배 순서</h6></div>
     <div style="border:1px solid var(--color-neutral-400);padding:8px 10px;display:flex;flex-direction:column;gap:4px">
       <div class="h-sub" style="font-size:14px;margin:0;display:flex;justify-content:space-between"><span>수요예배(저녁 7시 30분)</span><span style="font-weight:600;color:var(--color-text)">${esc(v.wedPreacher)}</span></div>
