@@ -1087,13 +1087,13 @@ function render() {
     </div>
     ${v.dawnQt.length ? `<div style="text-align:center;margin:8px 0 2px"><span style="font-size:15px;font-weight:600;color:var(--color-text);display:inline-block;padding-bottom:3px;border-bottom:3px solid var(--color-accent)">새벽기도회 <span style="font-weight:400;font-size:13px">(매일성경)</span></span></div>
     <table class="table" style="font-size:12.5px;width:100%;margin:0">
-      <tr style="background:var(--color-accent-200)">${['날짜', '성경', '제목'].map(t => `<th style="text-align:center;padding:4px 6px;font-size:13px;font-weight:600;white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--color-text)">${t}</th>`).join('')}</tr>
-      ${v.dawnQt.map((r, i) => `<tr style="background:${i % 2 ? 'var(--color-accent-100)' : 'transparent'}"><td style="text-align:center;padding:3px 6px;white-space:nowrap">${esc(r.date)}</td><td style="text-align:center;padding:3px 6px;white-space:nowrap">${esc(r.ref)}</td><td style="text-align:left;padding:3px 6px;line-height:1.35;font-size:12px;letter-spacing:-0.2px">${esc(r.title)}</td></tr>`).join('')}
+      <tr style="background:var(--color-accent-200)">${['날짜', '성경', '제목'].map(t => `<th style="text-align:center;padding:6px 6px;font-size:13px;font-weight:600;white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--color-text)">${t}</th>`).join('')}</tr>
+      ${v.dawnQt.map((r, i) => `<tr style="background:${i % 2 ? 'var(--color-accent-100)' : 'transparent'}"><td style="text-align:center;padding:7px 6px;white-space:nowrap">${esc(r.date)}</td><td style="text-align:left;padding:7px 10px;white-space:nowrap">${esc(r.ref)}</td><td style="text-align:left;padding:7px 6px;line-height:1.35;font-size:12px;letter-spacing:-0.2px">${esc(r.title)}</td></tr>`).join('')}
     </table>` : ''}
     <div style="text-align:center;margin:8px 0 2px"><span style="font-size:15px;font-weight:600;color:var(--color-text);display:inline-block;padding-bottom:3px;border-bottom:3px solid var(--color-accent)">대표기도자 (1부 · 2부)</span></div>
-    <table class="table" style="font-size:14px;width:auto;display:inline-table;margin:0 auto">
-      <tr style="background:var(--color-accent-200)">${['날짜', '1부', '2부'].map(t => `<th style="text-align:center;padding:4px 38px;font-size:14px;font-weight:600;white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--color-text)">${t}</th>`).join('')}</tr>
-      ${v.monthlyPrayer.map((r, i) => `<tr style="background:${i % 2 ? 'var(--color-accent-100)' : 'transparent'}"><td style="text-align:center;padding:3px 38px;white-space:nowrap">${esc(r.date)}</td><td style="text-align:center;padding:3px 38px;white-space:pre">${esc(r.p1)}</td><td style="text-align:center;padding:3px 38px;white-space:pre">${esc(r.p2)}</td></tr>`).join('')}
+    <table class="table" style="font-size:14px;width:100%;margin:0">
+      <tr style="background:var(--color-accent-200)">${['날짜', '1부', '2부'].map(t => `<th style="text-align:center;padding:5px 10px;width:33.3%;font-size:14px;font-weight:600;white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--color-text)">${t}</th>`).join('')}</tr>
+      ${v.monthlyPrayer.map((r, i) => `<tr style="background:${i % 2 ? 'var(--color-accent-100)' : 'transparent'}"><td style="text-align:center;padding:5px 10px;white-space:nowrap">${esc(r.date)}</td><td style="text-align:center;padding:5px 10px;white-space:pre">${esc(r.p1)}</td><td style="text-align:center;padding:5px 10px;white-space:pre">${esc(r.p2)}</td></tr>`).join('')}
     </table>
   </div>`;
 }
