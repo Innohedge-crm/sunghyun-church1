@@ -142,11 +142,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <div class="sub">악보 이미지를 넣으면 A3·A4 용지에 자동 배치하고, 같은 순서로 찬양 PPT를 하나로 합칩니다. 파일은 이 컴퓨터 안에서만 처리됩니다.</div>
   </div>
 
+  <section id="rootSec">
+    <h2>0. 작업 폴더 (처음 한 번만)</h2>
+    <button class="btnlike" id="rootBtn" style="width:100%;border:0">작업 폴더 연결</button>
+    <div class="note" id="rootInfo" style="margin-top:6px"><b>찬양콘티 메이커</b> 폴더를 한 번 연결하면 악보·PPT·기록 폴더를 모두 자동으로 찾고, 다음에 열 때도 기억합니다.</div>
+  </section>
+
   <section>
     <h2>1. 악보 이미지</h2>
-    <label for="folder" class="btnlike">악보 폴더 선택</label>
+    <button class="btnlike" id="scoreBtn" style="width:100%;border:0">악보 폴더 선택</button>
     <input type="file" id="folder" webkitdirectory multiple hidden>
-    <div class="note" style="margin:6px 0 8px">폴더 창에서는 파일이 안 보이는 게 정상입니다. <b>악보</b> 폴더를 한 번 클릭하고 [업로드]를 누르세요. 크롬이 "파일 ○개를 업로드할까요?"라고 물어도 인터넷에 올라가지 않고 이 컴퓨터 안에서만 읽습니다.</div>
+    <div class="note" style="margin:6px 0 8px">0번 작업 폴더를 연결했으면 자동으로 불러옵니다. 여기서 따로 고른 악보 폴더도 다음부터 기억합니다.</div>
     <label class="drop" id="drop" for="files">또는 <b>이미지 파일 선택</b> · 폴더나 파일을 여기로 끌어다 놓기<br><span class="note">파일 선택 창에서는 Ctrl+A로 전부 고를 수 있습니다.</span></label>
     <input type="file" id="files" accept="image/*" multiple hidden>
     <div class="note" id="fileInfo"></div>
@@ -1040,9 +1046,78 @@ $("pptConnect").onclick=connectPpt;
 $("pptRefresh").onclick=async()=>{if(!pptDir){connectPpt();return;}try{await scanPpt();}catch(e){$("pptInfo").innerHTML=`<span class="warn">다시 읽지 못했습니다: ${esc(e.message)}</span>`;}};
 $("pptPath").addEventListener("change",()=>{savePptPath();showPptConn();});
 $("pptMerge").onclick=mergePpt;$("pptMerge2").onclick=mergePpt;
-restorePpt();
 
-restoreFolder();
+/* ---------- 0. 작업 폴더: "찬양콘티 메이커" 폴더 하나만 연결하면 악보·PPT·기록 폴더를 자동으로 찾고 기억 ---------- */
+const IMG_RE=/\.(png|jpe?g|gif|webp|bmp)$/i;
+async function loadScoreDir(d){
+  $("fileInfo").textContent=`악보 폴더(${d.name}) 읽는 중…`;
+  const hs=[];
+  async function walk(x,depth){
+    for await(const en of x.values()){
+      if(en.name.startsWith("."))continue;
+      if(en.kind==="file"){if(IMG_RE.test(en.name))hs.push(en);}
+      else if(depth<2)await walk(en,depth+1);
+    }
+  }
+  await walk(d,0);
+  const files=[];
+  for(let i=0;i<hs.length;i+=150)files.push(...await Promise.all(hs.slice(i,i+150).map(h=>h.getFile())));
+  images=[];
+  if(files.length)addFiles(files);else $("fileInfo").textContent=`${d.name} 폴더에 악보 이미지가 없습니다.`;
+}
+async function pickScoreDir(){
+  if(!window.showDirectoryPicker){$("folder").click();return;}
+  try{const d=await window.showDirectoryPicker({id:"conti-score",mode:"read"});await kvSet("scoredir",d);await loadScoreDir(d);}
+  catch(e){if(e.name!=="AbortError")$("fileInfo").innerHTML=`<span class="warn">악보 폴더를 열지 못했습니다: ${esc(e.message)}</span>`;}
+}
+async function restoreScore(){
+  const d=await kvGet("scoredir");if(!d)return;
+  let p="prompt";try{p=await d.queryPermission({mode:"read"});}catch(e){}
+  if(p==="granted"){await loadScoreDir(d);return;}
+  $("fileInfo").innerHTML=`<button id="scoreReconn">악보 폴더 다시 열기 (${esc(d.name)})</button>`;
+  $("scoreReconn").onclick=async()=>{try{if(await d.requestPermission({mode:"read"})==="granted")await loadScoreDir(d);}catch(e){}};
+}
+
+async function applyRoot(h){
+  const subs=[];for await(const en of h.values())if(en.kind==="directory")subs.push(en);
+  const pick=re=>subs.filter(d=>re.test(d.name)).sort((a,b)=>a.name.length-b.name.length)[0]||null;
+  const sc=pick(/악보/),pp=pick(/ppt/i);
+  const rec=subs.find(d=>d.name==="시와찬미스캔")||h;
+  const ok=[],miss=[];
+  dirH=rec;await loadRec();showConn();ok.push(`기록: ${rec===h?h.name:h.name+"\\"+rec.name}\\${REC_FILE}`);
+  if(pp){
+    pptDir=pp;
+    let p="";try{p=localStorage.getItem("conti-pptpath2:"+pp.name)||""}catch(e){}
+    $("pptPath").value=p||guessPptPath(pp.name);savePptPath();
+    await scanPpt();ok.push(`PPT: ${pp.name}`);
+  }else miss.push(`이름에 "PPT"가 들어간 폴더`);
+  if(sc){await loadScoreDir(sc);ok.push(`악보: ${sc.name}`);}else miss.push(`이름에 "악보"가 들어간 폴더`);
+  $("rootInfo").innerHTML=`<span class="ok">작업 폴더 연결됨: <b>${esc(h.name)}</b><br>${ok.map(esc).join("<br>")}</span>`+
+    (miss.length?`<div class="warn" style="margin-top:4px">찾지 못함: ${miss.map(esc).join(", ")}. 해당 번호의 버튼으로 직접 고르세요.</div>`:"");
+}
+async function connectRoot(){
+  if(!window.showDirectoryPicker){$("rootInfo").innerHTML=`<span class="warn">이 브라우저는 폴더 연결을 지원하지 않습니다. 크롬이나 엣지로 열어 주세요.</span>`;return;}
+  try{
+    const h=await window.showDirectoryPicker({id:"conti-root",mode:"readwrite"});
+    await kvSet("root",h);await applyRoot(h);
+  }catch(e){if(e.name!=="AbortError")$("rootInfo").innerHTML=`<span class="warn">폴더를 연결하지 못했습니다: ${esc(e.message)}</span>`;}
+}
+async function restoreAll(){
+  const h=await kvGet("root");
+  if(!h){restorePpt();restoreFolder();restoreScore();return;}
+  let p="prompt";try{p=await h.queryPermission({mode:"readwrite"});}catch(e){}
+  if(p==="granted"){try{await applyRoot(h);}catch(e){$("rootInfo").innerHTML=`<span class="warn">작업 폴더를 읽지 못했습니다(옮겼거나 이름이 바뀌었을 수 있음): ${esc(e.message)}. [작업 폴더 연결]로 다시 골라 주세요.</span>`;}return;}
+  $("rootInfo").innerHTML=`<button class="primary" id="rootReopen" style="width:100%">📂 작업 폴더 열기 (${esc(h.name)})</button><div class="note" style="margin-top:4px">한 번 누르면 악보·PPT·기록 폴더가 모두 열립니다. 크롬이 [방문할 때마다 허용]을 보여 주면 그것을 고르세요. 다음부터는 이 버튼도 누를 필요가 없습니다.</div>`;
+  $("rootReopen").onclick=async()=>{
+    try{if(await h.requestPermission({mode:"readwrite"})==="granted")await applyRoot(h);}
+    catch(e){$("rootInfo").innerHTML=`<span class="warn">작업 폴더를 열지 못했습니다: ${esc(e.message)}. [작업 폴더 연결]로 다시 골라 주세요.</span>`;}
+  };
+  await loadRec();showConn();showPptConn();renderPpt();
+}
+$("rootBtn").onclick=connectRoot;
+$("scoreBtn").onclick=pickScoreDir;
+restoreAll();
+
 
 rebuild();
 </script>
