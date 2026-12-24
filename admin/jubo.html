@@ -759,7 +759,7 @@ const LS_KEY = 'shjubo.v1';
 let DATA = null;
 function emptyWeek() { return { issue: '', special_day: '', verse_ref: '', verse_text: '', rep_prayer_1: '', rep_prayer_2: '', praise_hymn: '', praise_hymn_title: '', responsive: '', hymn: '', hymn_title: '', scripture: '', choir_1: '', choir_1_title: '', choir_2: '찬양대', sermon_title: '', preacher: '', offering_hymn: '', offering_hymn_title: '', p3_scripture: '', p3_sermon_title: '', p3_preacher: '', p3_offering: '', p3_offering_title: '', p3_prayer_leader: '', wed_scripture: '', wed_title: '', wed_preacher: '', fri_scripture: '', fri_title: '', fri_preacher: '', dawn_qt: '', notices: '', ref_verses: '', p3_ref_verses: '', p3_points: [] }; }
 // 새벽기도회(매일성경) — 주일 날짜별로 미리 받은 본문
-const DAWN_PLAN = { '2026-12-20': '12월 21일 (월)\t이사야 56:1–12\t이방인과 고자에게 주시는 구원 / 이스라엘의 악한 목자들\n12월 22일 (화)\t이사야 57:1–13\t이스라엘의 우상 숭배 책망\n12월 23일 (수)\t이사야 57:14–21\t회개하는 자를 고치시고 평강을 주심\n12월 24일 (목)\t이사야 58:1–14\t하나님이 기뻐하시는 참된 금식과 안식일 준수\n12월 25일 (금)\t이사야 59:1–15a\t죄악으로 인한 단절과 고백 (성탄절 묵상)' };
+const DAWN_PLAN = { '2026-12-20': '12월 21일 (월)\t이사야 56:1–12\t이방인과 고자에게 주시는 구원 / 이스라엘의 악한 목자들\n12월 22일 (화)\t이사야 57:1–13\t이스라엘의 우상 숭배 책망\n12월 23일 (수)\t이사야 57:14–21\t회개하는 자를 고치시고 평강을 주심\n12월 24일 (목)\t이사야 58:1–14\t하나님이 기뻐하시는 참된 금식과 안식일 준수\n12월 25일 (금)\t이사야 59:1–15a\t죄악으로 인한 단절과 고백 (성탄절 묵상)', '2026-12-27': '12월 28일 (월)\t이사야 63:15–64:12\t우리의 아버지이신 하나님께 드리는 회복의 간구\n12월 29일 (화)\t이사야 65:1–16\t패역한 백성을 향한 하나님의 기다림과 심판\n12월 30일 (수)\t이사야 65:17–25\t새 하늘과 새 땅에 임할 영원한 기쁨과 평화\n12월 31일 (목)\t이사야 66:1–24\t하나님이 기뻐하시는 참된 예배와 열방의 회복\n1월 1일 (금)\t마태복음 1:1–17\t아브라함과 다윗의 자손으로 오신 예수 그리스도의 계보' };
 function parseQt(text, sunday) {
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const [y, mo, d] = String(sunday || '2026-01-04').split('-').map(Number);
@@ -771,6 +771,8 @@ function parseQt(text, sunday) {
     return { date, ref: p[1] || '', title: p.slice(2).join(' ') };
   });
 }
+// 이미 만들어 둔 12월 27일 주차의 빈 칸에 한 번만 채운다 (직접 적은 내용은 그대로 둔다)
+function migrateQt1227() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_qt_261227) return false; f._mig_qt_261227 = 1; const w = DATA.weeks['2026-12-27']; if (w && !String(w.dawn_qt || '').trim()) w.dawn_qt = DAWN_PLAN['2026-12-27']; return true; }
 function migrateQt() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_qt_2612) return false; f._mig_qt_2612 = 1; Object.keys(DAWN_PLAN).forEach(k => { const w = DATA.weeks[k]; if (w && !String(w.dawn_qt || '').trim()) w.dawn_qt = DAWN_PLAN[k]; }); return true; }
 // 2027 대표기도 순서 (2026-12-11 확정본) — 새 주차·새 달을 만들 때 자동으로 들어갑니다
 const PRAYER_PLAN = {'2027-01-03':['배동례','고명길'],'2027-01-10':['김명자','김광헌'],'2027-01-17':['곽정순','문상재'],'2027-01-24':['고인숙','김정수'],'2027-01-31':['김광헌','백정록'],'2027-02-07':['조경숙','신운식'],'2027-02-14':['박숙','박동진'],'2027-02-21':['조경숙','김광헌'],'2027-02-28':['박숙','고명길'],'2027-03-07':['김현옥','문상재'],'2027-03-14':['고인숙','김정수'],'2027-03-21':['이명은','백정록'],'2027-03-28':['고인숙','신운식'],'2027-04-04':['강정미','박동진'],'2027-04-11':['김명남','김광헌'],'2027-04-18':['김향화','고명길'],'2027-04-25':['김미숙','문상재'],'2027-05-02':['김순희','김정수'],'2027-05-09':['김순자','백정록'],'2027-05-16':['고명길','신운식'],'2027-05-23':['김순희','박동진'],'2027-05-30':['김순자','고명길'],'2027-06-06':['배동례','김광헌'],'2027-06-13':['김명자','문상재'],'2027-06-20':['곽정순','김정수'],'2027-06-27':['고인숙','백정록'],'2027-07-04':['조경숙','신운식'],'2027-07-11':['박숙','박동진'],'2027-07-18':['조경숙','김광헌'],'2027-07-25':['박숙','고명길'],'2027-08-01':['김현옥','문상재'],'2027-08-08':['고인숙','김정수'],'2027-08-15':['이명은','백정록'],'2027-08-22':['고명길','신운식'],'2027-08-29':['김현옥','박동진'],'2027-09-05':['강정미','김광헌'],'2027-09-12':['김명남','고명길'],'2027-09-19':['김향화','문상재'],'2027-09-26':['김미숙','김정수'],'2027-10-03':['김순희','백정록'],'2027-10-10':['김순자','신운식'],'2027-10-17':['고명길','박동진'],'2027-10-24':['김순희','고명길'],'2027-10-31':['김광헌','김광헌'],'2027-11-07':['배동례','문상재'],'2027-11-14':['김명자','김정수'],'2027-11-21':['곽정순','백정록'],'2027-11-28':['고인숙','신운식'],'2027-12-05':['조경숙','박동진'],'2027-12-12':['박숙','김광헌'],'2027-12-19':['조경숙','고명길'],'2027-12-26':['박숙','문상재']};
@@ -810,7 +812,7 @@ function load() {
   if (!pick) pick = { v: 1, weeks: {}, months: {}, fixed: {}, hymns: {} };
   DATA = pick; DATA.weeks = DATA.weeks || {}; DATA.months = DATA.months || {}; DATA.fixed = DATA.fixed || {}; DATA.hymns = DATA.hymns || {};
   if (!DATA.current || !DATA.weeks[DATA.current]) DATA.current = Object.keys(DATA.weeks).sort().pop() || null;
-  if (migrateData() | migratePastor() | migrateTitles() | migrateQt()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
+  if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
   setStatus('불러옴: ' + src + (pick.savedAt ? ' (' + pick.savedAt.slice(0, 16).replace('T', ' ') + ')' : ''));
 }
 let saveT = null;
@@ -1490,7 +1492,7 @@ async function serverInit() {
         serverRev = res.rev; srvReady = true; await serverSave(); return;
       }
       adopt(res.data, res.rev); srvReady = true;
-      if (migrateData() | migratePastor() | migrateTitles() | migrateQt()) { save(); refresh(); }
+      if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227()) { save(); refresh(); }
       setStatus('서버에서 불러옴 · ' + (res.savedAt ? res.savedAt.slice(5, 16).replace('T', ' ') : '') + ' 저장분', true);
     } else {
       serverRev = res.rev || ''; srvReady = true;       // 서버가 비어 있으면 지금 내용을 처음 올린다
