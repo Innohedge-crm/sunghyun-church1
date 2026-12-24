@@ -61,6 +61,9 @@ main{display:grid;grid-template-columns:minmax(560px,42%) 1fr;min-height:0}
 .rows{display:flex;flex-direction:column;gap:6px}
 .rows .r{display:grid;grid-template-columns:110px 1fr 1fr 28px;gap:6px;align-items:center}
 .rows .r input{width:100%;border:1px solid var(--ui-line);border-radius:6px;padding:6px 8px}
+.rows.qt{margin-bottom:10px}
+.rows.qt .r{grid-template-columns:72px 1fr 1.6fr}
+.rows.qt .r span{font-size:13px;font-weight:600;white-space:nowrap}
 .rows .r .x{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:16px}
 .points .pt{border:1px solid var(--ui-line);border-radius:8px;padding:10px;margin-bottom:8px;background:#fafbfc}
 .points .pt .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600;font-size:13px}
@@ -764,12 +767,21 @@ function parseQt(text, sunday) {
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const [y, mo, d] = String(sunday || '2026-01-04').split('-').map(Number);
   return lines(text).map((l, i) => {
-    let p = l.split(/\t+|\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+    const cells = l.split(/\t|\|/).map(x => x.trim());
+    // 날짜 칸이 있는 세 칸짜리 줄은 빈 칸도 그대로 둔다 (성경만, 제목만 적은 날)
+    let p = cells.length === 3 && /^\d+\s*(월|[\/.])\s*\d+/.test(cells[0]) ? cells : cells.filter(Boolean);
     if (p.length < 3) { const t = new Date(y, mo - 1, d + 1 + i); p = [`${t.getMonth() + 1}월 ${t.getDate()}일 (${WD[t.getDay()]})`].concat(p); }
     let date = p[0]; const m = date.match(/(\d+)\s*월\s*(\d+)\s*일\s*\(?\s*([일월화수목금토])?/) || date.match(/^(\d+)\s*[\/.]\s*(\d+)\s*\(?\s*([일월화수목금토])?/);
     if (m) date = `${+m[1]}/${+m[2]}` + (m[3] ? `(${m[3]})` : '');
     return { date, ref: p[1] || '', title: p.slice(2).join(' ') };
   });
+}
+// 입력표 줄: 월~금은 늘 보이고, 그 밖의 날짜(토요일 등)는 적혀 있을 때만 덧붙인다
+function qtRows(text, sunday) {
+  const [y, mo, d] = sunday.split('-').map(Number), md = s => s.replace(/\(.*$/, '');
+  const rows = ['월', '화', '수', '목', '금'].map((wd, i) => { const t = new Date(y, mo - 1, d + 1 + i); return { date: `${t.getMonth() + 1}/${t.getDate()}(${wd})`, ref: '', title: '' }; });
+  parseQt(text, sunday).forEach(q => { const hit = rows.find(x => md(x.date) === md(q.date) && !x.ref && !x.title); if (hit) { hit.ref = q.ref; hit.title = q.title; } else rows.push(q); });
+  return rows;
 }
 function migrateQt() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_qt_2612) return false; f._mig_qt_2612 = 1; Object.keys(DAWN_PLAN).forEach(k => { const w = DATA.weeks[k]; if (w && !String(w.dawn_qt || '').trim()) w.dawn_qt = DAWN_PLAN[k]; }); return true; }
 // 2027 대표기도 순서 (2026-12-11 확정본) — 새 주차·새 달을 만들 때 자동으로 들어갑니다
@@ -850,7 +862,8 @@ const WEEKLY = [
   { sec: '금요기도회' },
   { k: 'fri_scripture', l: '성경', half: 1 }, { k: 'fri_preacher', l: '설교자', half: 1 }, { k: 'fri_title', l: '제목' },
   { sec: '새벽기도회 (매일성경)' },
-  { k: 'dawn_qt', l: '한 줄에 하루 — 날짜 | 성경 | 제목 (표를 복사해 붙여 넣어도 됩니다. 날짜를 빼면 월요일부터 자동)', t: 'ta', rows: 6, ph: '12월 21일 (월) | 이사야 56:1–12 | 이방인과 고자에게 주시는 구원' },
+  { qt: 1 },
+  { k: 'dawn_qt', l: '한꺼번에 붙여 넣기 — 한 줄에 하루: 날짜 | 성경 | 제목 (위 칸과 같은 내용이며, 날짜를 빼면 월요일부터 자동)', t: 'ta', rows: 6, ph: '12월 21일 (월) | 이사야 56:1–12 | 이방인과 고자에게 주시는 구원' },
   { sec: '교회 · 교우 소식' },
   { k: 'notices', l: '한 줄에 한 항목 — 번호는 자동으로 붙습니다', t: 'ta', rows: 9 },
   { sec: '설교PPT · 1·2부 참고말씀' },
@@ -916,7 +929,7 @@ function renderForm() {
   // 매주
   let h = '';
   if (!w) h = '<div class="note">주차가 없습니다. 위의 「＋ 새 주」로 첫 주를 만드세요.</div>';
-  else h = buildFields(WEEKLY, k => w[k], f => f.points ? pointsHtml(w.p3_points || []) : '');
+  else h = buildFields(WEEKLY, k => w[k], f => f.points ? pointsHtml(w.p3_points || []) : f.qt ? qtHtml(w.dawn_qt) : '');
   $('#pane-weekly').innerHTML = h;
   // 매달
   h = '';
@@ -929,6 +942,12 @@ function renderForm() {
   h = '<div class="note">바뀌는 일이 드문 항목입니다. 한 번 넣어 두면 모든 주에 쓰입니다.</div>';
   h += buildFields(FIXED, k => fx[k], f => f.hymns ? hymnsHtml() : '');
   $('#pane-fixed').innerHTML = h;
+}
+function qtHtml(text) {
+  return `<div class="rows qt" id="qtRows">${qtRows(text, DATA.current).map(q => `<div class="r" data-date="${esc(q.date)}"><span>${esc(q.date)}</span><input data-qt="ref" value="${esc(q.ref)}" placeholder="성경"><input data-qt="title" value="${esc(q.title)}" placeholder="제목"></div>`).join('')}</div><div class="hint" style="margin:-4px 0 10px">모두 비워 두면 주보 3면에 새벽기도회 표가 나오지 않습니다.</div>`;
+}
+function qtCollect() {
+  return [...document.querySelectorAll('#qtRows .r')].map(r => [r.dataset.date].concat([...r.querySelectorAll('input')].map(i => i.value.replace(/[\t|]/g, ' ').trim()))).filter(c => c[1] || c[2]).map(c => c.join(' | ')).join('\n');
 }
 function mpHtml(rows) {
   return `<div class="rows" id="mpRows">${rows.map((r, i) => `<div class="r"><input data-mp="${i}" data-f="date" value="${esc(r.date)}" placeholder="11월 01일"><input data-mp="${i}" data-f="p1" value="${esc(r.p1)}" placeholder="1부"><input data-mp="${i}" data-f="p2" value="${esc(r.p2)}" placeholder="2부"><button class="x" data-mpdel="${i}" title="삭제">×</button></div>`).join('')}</div><button class="btn sm" id="mpAdd" style="margin-top:6px">＋ 줄 추가</button>`;
@@ -967,10 +986,12 @@ function onInput(e) {
   if (window.__suppressInput || !t.isConnected) return;
   if (t.dataset.mp != null) { M().monthly_prayer[+t.dataset.mp][t.dataset.f] = t.value; }
   else if (t.dataset.pt != null) { W().p3_points[+t.dataset.pt][t.dataset.f] = t.value; }
+  else if (t.dataset.qt) { W().dawn_qt = qtCollect(); $('[data-k="dawn_qt"]').value = W().dawn_qt; }
   else if (k) {
     const pane = t.closest('.pane').id;
     const obj = pane === 'pane-weekly' ? W() : pane === 'pane-monthly' ? M() : F();
     obj[k] = t.value;
+    if (k === 'dawn_qt' && e.type === 'input') { const b = $('#qtRows'), hint = b.nextElementSibling; hint.remove(); b.outerHTML = qtHtml(t.value); }
     // 찬송 번호 → 제목표 안내 갱신 / 제목 입력 → 제목표에 기억
     if (k.endsWith('_title')) { const base = k.slice(0, -6), n = hymnNum(obj[base]); if (n && t.value.trim() && !DATA.hymns[String(n)]) { DATA.hymns[String(n)] = t.value.trim(); } }
     const autoEl = $(`[data-auto="${k}"]`, t.parentElement);
