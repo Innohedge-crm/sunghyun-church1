@@ -773,6 +773,8 @@ function parseQt(text, sunday) {
 }
 // 이미 만들어 둔 12월 27일 주차의 빈 칸에 한 번만 채운다 (직접 적은 내용은 그대로 둔다)
 function migrateQt1227() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_qt_261227) return false; f._mig_qt_261227 = 1; const w = DATA.weeks['2026-12-27']; if (w && !String(w.dawn_qt || '').trim()) w.dawn_qt = DAWN_PLAN['2026-12-27']; return true; }
+// 12월 27일 주차: 지난주에서 복사된 대표기도자를 월간 대표기도자 표의 12월 27일 이름으로 한 번만 바꾼다 (이미 고친 이름은 그대로 둔다)
+function migratePrayer1227() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_pray_261227) return false; const w = DATA.weeks['2026-12-27']; if (!w) return false; f._mig_pray_261227 = 1; const r = ((DATA.months['2026-12'] || {}).monthly_prayer || []).find(x => /^12월\s*27일/.test(x.date || '')); if (r && r.p1 && r.p2 && w.rep_prayer_1 === '고명길 장로' && w.rep_prayer_2 === '신운식 장로') { w.rep_prayer_1 = r.p1; w.rep_prayer_2 = r.p2; } return true; }
 function migrateQt() { const f = DATA.fixed || (DATA.fixed = {}); if (f._mig_qt_2612) return false; f._mig_qt_2612 = 1; Object.keys(DAWN_PLAN).forEach(k => { const w = DATA.weeks[k]; if (w && !String(w.dawn_qt || '').trim()) w.dawn_qt = DAWN_PLAN[k]; }); return true; }
 // 2027 대표기도 순서 (2026-12-11 확정본) — 새 주차·새 달을 만들 때 자동으로 들어갑니다
 const PRAYER_PLAN = {'2027-01-03':['배동례','고명길'],'2027-01-10':['김명자','김광헌'],'2027-01-17':['곽정순','문상재'],'2027-01-24':['고인숙','김정수'],'2027-01-31':['김광헌','백정록'],'2027-02-07':['조경숙','신운식'],'2027-02-14':['박숙','박동진'],'2027-02-21':['조경숙','김광헌'],'2027-02-28':['박숙','고명길'],'2027-03-07':['김현옥','문상재'],'2027-03-14':['고인숙','김정수'],'2027-03-21':['이명은','백정록'],'2027-03-28':['고인숙','신운식'],'2027-04-04':['강정미','박동진'],'2027-04-11':['김명남','김광헌'],'2027-04-18':['김향화','고명길'],'2027-04-25':['김미숙','문상재'],'2027-05-02':['김순희','김정수'],'2027-05-09':['김순자','백정록'],'2027-05-16':['고명길','신운식'],'2027-05-23':['김순희','박동진'],'2027-05-30':['김순자','고명길'],'2027-06-06':['배동례','김광헌'],'2027-06-13':['김명자','문상재'],'2027-06-20':['곽정순','김정수'],'2027-06-27':['고인숙','백정록'],'2027-07-04':['조경숙','신운식'],'2027-07-11':['박숙','박동진'],'2027-07-18':['조경숙','김광헌'],'2027-07-25':['박숙','고명길'],'2027-08-01':['김현옥','문상재'],'2027-08-08':['고인숙','김정수'],'2027-08-15':['이명은','백정록'],'2027-08-22':['고명길','신운식'],'2027-08-29':['김현옥','박동진'],'2027-09-05':['강정미','김광헌'],'2027-09-12':['김명남','고명길'],'2027-09-19':['김향화','문상재'],'2027-09-26':['김미숙','김정수'],'2027-10-03':['김순희','백정록'],'2027-10-10':['김순자','신운식'],'2027-10-17':['고명길','박동진'],'2027-10-24':['김순희','고명길'],'2027-10-31':['김광헌','김광헌'],'2027-11-07':['배동례','문상재'],'2027-11-14':['김명자','김정수'],'2027-11-21':['곽정순','백정록'],'2027-11-28':['고인숙','신운식'],'2027-12-05':['조경숙','박동진'],'2027-12-12':['박숙','김광헌'],'2027-12-19':['조경숙','고명길'],'2027-12-26':['박숙','문상재']};
@@ -812,7 +814,7 @@ function load() {
   if (!pick) pick = { v: 1, weeks: {}, months: {}, fixed: {}, hymns: {} };
   DATA = pick; DATA.weeks = DATA.weeks || {}; DATA.months = DATA.months || {}; DATA.fixed = DATA.fixed || {}; DATA.hymns = DATA.hymns || {};
   if (!DATA.current || !DATA.weeks[DATA.current]) DATA.current = Object.keys(DATA.weeks).sort().pop() || null;
-  if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
+  if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227() | migratePrayer1227()) { try { localStorage.setItem(LS_KEY, JSON.stringify(DATA)); } catch (e) {} }
   setStatus('불러옴: ' + src + (pick.savedAt ? ' (' + pick.savedAt.slice(0, 16).replace('T', ' ') + ')' : ''));
 }
 let saveT = null;
@@ -1492,7 +1494,7 @@ async function serverInit() {
         serverRev = res.rev; srvReady = true; await serverSave(); return;
       }
       adopt(res.data, res.rev); srvReady = true;
-      if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227()) { save(); refresh(); }
+      if (migrateData() | migratePastor() | migrateTitles() | migrateQt() | migrateQt1227() | migratePrayer1227()) { save(); refresh(); }
       setStatus('서버에서 불러옴 · ' + (res.savedAt ? res.savedAt.slice(5, 16).replace('T', ' ') : '') + ' 저장분', true);
     } else {
       serverRev = res.rev || ''; srvReady = true;       // 서버가 비어 있으면 지금 내용을 처음 올린다
