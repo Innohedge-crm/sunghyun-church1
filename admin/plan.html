@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2027 사업계획 · 성현교회 운영위원회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+:root{--primary:#1a56a0;--dark:#0d3572;--light:#e8f0fb;--gold:#c9a84c;--text:#111;--muted:#4b5563;--alt:#f4f7fc;--border:#d6e2f3}
+body{font:18px/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--text);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit}h1,h2,h3{font-family:'Noto Serif KR',serif;line-height:1.35}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding:0 1.2rem}
+header{background:var(--dark);color:#fff}
+header .w{display:flex;align-items:center;gap:.6rem;min-height:64px}
+header strong{font-family:'Noto Serif KR',serif;font-size:1.15rem;margin-right:auto}
+header button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.hero{background:var(--dark);color:#fff;text-align:center;padding:2.2rem 0 2.8rem}
+.hero p{color:#dbe6f5;max-width:40em;margin:.9rem auto 0}.hero h1{font-size:clamp(1.8rem,5.5vw,3rem)}.hero b{color:#e6cc80;font-weight:500;display:block;margin-top:.5rem}
+.hero .note{font-size:.95rem;color:#b9cbe4}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:5}
+nav .w{display:flex;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:none;padding:.9rem 1rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}
+nav button[aria-current]{color:var(--dark);font-weight:700;border-color:var(--gold)}
+main{padding:2rem 0 4rem}h2{font-size:1.4rem;color:var(--dark);margin:0 0 1rem}section{margin-bottom:2.6rem}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:var(--alt);border-radius:14px;margin-bottom:2.6rem}
+.nums div{padding:1.2rem .6rem;text-align:center}.nums strong{display:block;font-size:2.1rem;line-height:1.2;color:var(--dark)}.nums span{color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 2.6rem}
+.li{padding:.85rem 0;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:start}
+.li b{font-weight:700}.li p{grid-column:1/-1;color:var(--muted);font-size:1rem}
+.st{font-size:.88rem;font-weight:700;padding:.15rem .7rem;border-radius:999px;background:#eef1f5;color:#374151;white-space:nowrap}
+.st.진행{background:var(--light);color:var(--primary)}.st.완료{background:#0d3572;color:#fff}.st.검토{background:#fbf3dc;color:#6b4f00}
+.fil{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}.fil button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.45rem 1rem;cursor:pointer}.fil button[aria-current]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.mon{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}.mon>div{border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;min-height:120px}.mon h3{color:var(--dark);font-size:1.15rem;margin-bottom:.3rem}.mon p{font-size:1rem;margin-bottom:.4rem}.mon small{display:block;color:var(--muted);font-size:.9rem}.mon .no{background:var(--alt);border-color:transparent}.mon .no h3{color:var(--muted)}
+.org{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}.org div{background:var(--alt);border-radius:12px;padding:1rem 1.1rem}.org span{color:var(--primary);font-weight:700;font-size:.98rem}.org b{display:block;font-size:1.12rem}.org small{color:var(--muted);font-size:.95rem;line-height:1.5;display:block}.org .wide{grid-column:1/-1}.org .em b{color:#8a5a00;font-weight:500}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:.75rem .6rem;border-bottom:1px solid var(--border);text-align:left}th{background:var(--dark);color:#fff;font-weight:500;white-space:nowrap}.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.sum td{font-weight:700;background:var(--alt)}
+.empty{background:var(--alt);border-radius:12px;padding:1.4rem;color:var(--muted)}
+.dl{border:1px solid var(--primary);background:#fff;color:var(--primary);font-weight:700;border-radius:10px;padding:.5rem 1.1rem;cursor:pointer;white-space:nowrap}.dl:disabled{opacity:.5}
+footer{border-top:1px solid var(--border);padding:1.2rem 0;color:var(--muted);font-size:.92rem}
+#gate{position:fixed;inset:0;background:var(--dark);display:flex;align-items:center;justify-content:center;padding:1.2rem;z-index:50}#gate[hidden]{display:none}
+#gate form{background:#fff;border-radius:16px;padding:2rem 1.6rem;width:100%;max-width:400px;text-align:center}#gate h1{font-size:1.4rem;color:var(--dark)}#gate p{color:var(--muted);font-size:1rem;margin:.4rem 0 1.2rem}
+#gate input{width:100%;font-size:1.15rem;padding:.8rem;border:1px solid #9fb4d1;border-radius:10px;text-align:center}#gate label{display:block;text-align:left;font-weight:500;font-size:1rem;margin-bottom:.3rem}
+#msg{min-height:1.7rem;margin:.5rem 0;font-size:1rem;color:#b91c1c}#gate button{width:100%;padding:.85rem;border:0;border-radius:10px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}#gate button:disabled{opacity:.6}
+@media(max-width:760px){.two{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.mon{grid-template-columns:1fr 1fr}nav button{padding:.85rem .8rem}}
+@media(max-width:420px){.mon{grid-template-columns:1fr}.mon>div{min-height:0}}
+@media print{#gate,nav,header button,.fil,.dl{display:none}.hero,header{background:#fff;color:#000}.hero p,.hero b{color:#333}}
+</style>
+</head>
+<body>
+<header><div class="w"><strong>성현교회 운영위원회</strong><button id="re">새로 읽기</button><button id="out">로그아웃</button></div></header>
+<div class="hero" id="hero"></div>
+<nav aria-label="메뉴"><div class="w" id="nav"></div></nav>
+<main><div class="w" id="main"></div></main>
+<footer><div class="w" id="foot"></div></footer>
+<div id="gate"><form id="gf"><h1>2027 사업계획</h1><p>운영위원회 전용 페이지입니다.</p><label for="pw">운영위원회 비밀번호</label><input type="password" id="pw" autocomplete="current-password"><div id="msg" role="status"></div><button id="go">들어가기</button></form></div>
+<script>
+(function () {
+  // 사업계획 내용은 이 파일에 적지 않습니다. 이 저장소는 누구나 볼 수 있으므로
+  // 비밀번호가 맞을 때만 구글시트 서버(admin/server/Plan.gs)에서 받아 옵니다.
+  var SERVER = 'https://script.google.com/macros/s/AKfycbxvZuwCq2no1ncqgFaeJ--AM810eQkY3xUzWUys64XB76Q3SoSqKvD0IW_a6pz_tf3d-Q/exec';
+  var KEY = 'shplan.pw', D = null, tab = 'home', cat = '전체', pass = '';
+  var $ = function (i) { return document.getElementById(i); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var num = function (v) { var s = String(v || '').replace(/[^0-9.\-]/g, ''); return s ? Number(s) : null; };
+  var won = function (n) { return n == null ? '' : n.toLocaleString('ko-KR') + '원'; };
+  var TABS = [['home', '한눈에 보기'], ['tasks', '추진과제'], ['cal', '연간일정'], ['org', '조직'], ['bud', '예산'], ['file', '자료실']];
+  function store(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+  function saved() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function call(b) { return fetch(SERVER, { method: 'POST', body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+
+  function st(s) { return s ? '<span class="st ' + esc(s.split(' ')[0]) + '">' + esc(s) + '</span>' : ''; }
+  function task(t, c) { return '<div class="li"><b>' + esc(t[2]) + '</b>' + st(t[6]) + '<p>' + [c ? t[1] : '', t[3], t[4] ? '시기: ' + t[4] : '', t[5] ? '담당: ' + t[5] : ''].filter(Boolean).map(esc).join(' · ') + '</p></div>'; }
+  function cats() { return D.tasks.map(function (t) { return t[1]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }); }
+  function months(all) {
+    var h = '';
+    for (var m = 1; m <= 12; m++) {
+      var L = D.schedule.filter(function (s) { return parseInt(s[0], 10) === m; });
+      if (L.length || all) h += '<div class="' + (L.length ? '' : 'no') + '"><h3>' + m + '월</h3>' + (L.map(function (s) { return '<p>' + esc(s[2]) + '<small>' + [s[1], s[3], s[4]].filter(Boolean).map(esc).join(' · ') + '</small></p>'; }).join('') || '<small>등록된 일정 없음</small>') + '</div>';
+    }
+    return h;
+  }
+  function budget() {
+    var s = { 수입: [0, 0, 0], 지출: [0, 0, 0] };
+    D.budget.forEach(function (b) { var k = s[b[0]]; if (!k) return; var a = num(b[2]), c = num(b[3]); if (a != null) { k[0] += a; k[2]++; } if (c != null) k[1] += c; });
+    return s;
+  }
+  var V = {
+    home: function () {
+      var n = function (s) { return D.tasks.filter(function (t) { return t[6].indexOf(s) === 0; }).length; }, b = budget();
+      var cal = months(false);
+      return '<div class="nums"><div><strong>' + D.tasks.length + '</strong><span>추진과제</span></div><div><strong>' + n('검토') + '</strong><span>검토 중</span></div><div><strong>' + (n('예정') + n('진행')) + '</strong><span>예정 · 진행 중</span></div><div><strong>' + n('완료') + '</strong><span>완료</span></div></div>' +
+        '<div class="two"><section><h2>분야별 과제</h2>' + cats().map(function (c) { var L = D.tasks.filter(function (t) { return t[1] === c; }); return '<div class="li"><b>' + esc(c) + '</b><span class="st">' + L.length + '건</span><p>' + L.map(function (t) { return esc(t[2]); }).join(', ') + '</p></div>'; }).join('') + '</section>' +
+        '<div><section><h2>다가오는 일정</h2>' + (cal ? '<div class="mon" style="grid-template-columns:1fr">' + cal + '</div>' : '<div class="empty">연간 행사 계획이 확정되면 표시됩니다.</div>') + '</section>' +
+        '<section><h2>예산</h2>' + (b.수입[2] + b.지출[2] ? '<div class="li"><b>수입 예산</b><b>' + won(b.수입[0]) + '</b></div><div class="li"><b>지출 예산</b><b>' + won(b.지출[0]) + '</b></div><div class="li"><b>지출 집행</b><b>' + won(b.지출[1]) + '</b></div>' : '<div class="empty">2027년 예산 금액을 입력하면 표시됩니다.</div>') + '</section></div></div>';
+    },
+    tasks: function () {
+      var L = cat === '전체' ? cats() : [cat];
+      return '<div class="fil">' + ['전체'].concat(cats()).map(function (c) { return '<button data-c="' + esc(c) + '"' + (c === cat ? ' aria-current="true"' : '') + '>' + esc(c) + '</button>'; }).join('') + '</div>' +
+        L.map(function (c) { return '<section><h2>' + esc(c) + '</h2>' + D.tasks.filter(function (t) { return t[1] === c; }).map(function (t) { return task(t); }).join('') + '</section>'; }).join('');
+    },
+    cal: function () { return '<section><h2>연간일정</h2><div class="mon">' + months(true) + '</div></section>'; },
+    org: function () {
+      var g = D.org.map(function (o) { return o[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      return g.map(function (k) { return '<section><h2>' + esc(k) + '</h2><div class="org">' + D.org.filter(function (o) { return o[0] === k; }).map(function (o) { return '<div class="' + (o[2].length > 30 ? 'wide ' : '') + (o[2] ? '' : 'em') + '"><span>' + esc(o[1]) + '</span><b>' + (esc(o[2]) || '미정') + '</b>' + (o[3] ? '<small>' + esc(o[3]) + '</small>' : '') + '</div>'; }).join('') + '</div></section>'; }).join('');
+    },
+    bud: function () {
+      var b = budget();
+      return ['수입', '지출'].map(function (k) {
+        var L = D.budget.filter(function (x) { return x[0] === k; }); if (!L.length) return '';
+        return '<section><h2>' + k + '</h2>' + (b[k][2] ? '' : '<div class="empty" style="margin-bottom:1rem">아직 금액이 입력되지 않았습니다.</div>') + '<div class="scroll"><table><tr><th>항목</th><th class="r">예산</th><th class="r">집행</th><th class="r">집행률</th><th>비고</th></tr>' + L.map(function (x) { var a = num(x[2]), c = num(x[3]); return '<tr><td>' + esc(x[1]) + '</td><td class="r">' + (won(a) || '미정') + '</td><td class="r">' + won(c) + '</td><td class="r">' + (a && c != null ? Math.round(c / a * 100) + '%' : '') + '</td><td>' + esc(x[4]) + '</td></tr>'; }).join('') + (b[k][2] ? '<tr class="sum"><td>합계</td><td class="r">' + won(b[k][0]) + '</td><td class="r">' + won(b[k][1]) + '</td><td class="r">' + (b[k][0] ? Math.round(b[k][1] / b[k][0] * 100) + '%' : '') + '</td><td></td></tr>' : '') + '</table></div></section>';
+      }).join('') || '<div class="empty">예산이 아직 입력되지 않았습니다.</div>';
+    },
+    file: function () { return '<section><h2>자료실</h2>' + (D.files.map(function (f) { return '<div class="li"><b>' + esc(f.name) + '</b><button class="dl" data-f="' + esc(f.id) + '">내려받기</button></div>'; }).join('') || '<div class="empty">올려 둔 자료가 없습니다.</div>') + '</section>'; }
+  };
+  function draw() {
+    var b = {}; D.basic.forEach(function (r) { b[r[0]] = r[1]; });
+    $('hero').innerHTML = '<div class="w"><h1>' + esc(b.표어) + '</h1><b>' + esc(b.성구) + '</b>' + (tab === 'home' ? '<p>' + esc(b.설명) + '</p>' + (b.안내 ? '<p class="note">' + esc(b.안내) + '</p>' : '') : '') + '</div>';
+    $('nav').innerHTML = TABS.map(function (t) { return '<button data-t="' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('');
+    $('main').innerHTML = V[tab]();
+    var u = new Date(D.updated); $('foot').textContent = (isNaN(u) ? '' : '자료 수정: ' + u.toLocaleString('ko-KR', { dateStyle: 'long', timeStyle: 'short' }) + ' · ') + '보기 전용입니다. 고칠 내용은 재정부장에게 알려 주세요.';
+  }
+  function enter(v) {
+    var m = $('msg'), g = $('go'); g.disabled = true; m.style.color = '#4b5563'; m.textContent = '확인하고 있습니다.';
+    return call({ action: 'load', pw: v }).then(function (r) {
+      g.disabled = false; m.style.color = '#b91c1c';
+      if (r && r.ok) { pass = v; store(v); D = r; $('gate').hidden = true; m.textContent = ''; draw(); return; }
+      $('gate').hidden = false;
+      if (r && r.error === 'auth') { store(''); m.textContent = '비밀번호가 맞지 않습니다.'; $('pw').value = ''; $('pw').focus(); }
+      else m.textContent = r && r.error === 'setup' ? '아직 비밀번호가 설정되지 않았습니다.' : '자료를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
+    }).catch(function () { g.disabled = false; m.style.color = '#b91c1c'; m.textContent = '연결하지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) { tab = b.dataset.t; draw(); scrollTo(0, 0); }
+    else if (b.dataset.c) { cat = b.dataset.c; draw(); }
+    else if (b.dataset.f) {
+      b.disabled = true; b.textContent = '받는 중';
+      call({ action: 'file', pw: pass, id: b.dataset.f }).then(function (r) {
+        if (!r.ok) throw 0; var s = atob(r.data), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+        var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([a], { type: r.mime })); l.download = r.name; l.click(); setTimeout(function () { URL.revokeObjectURL(l.href); }, 60000);
+        b.disabled = false; b.textContent = '내려받기';
+      }).catch(function () { b.disabled = false; b.textContent = '다시 시도'; });
+    }
+  });
+  $('gf').onsubmit = function (e) { e.preventDefault(); var v = $('pw').value.trim(); if (v) enter(v); };
+  $('out').onclick = function () { store(''); location.reload(); };
+  $('re').onclick = function () { if (pass) enter(pass); };
+  if (!SERVER) { $('msg').textContent = '준비 중입니다.'; $('go').disabled = true; return; }
+  var s = saved(); if (s) enter(s); else $('pw').focus();
+})();
+</script>
+</body>
+</html>
