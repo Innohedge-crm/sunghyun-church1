@@ -373,7 +373,7 @@ section.alt{background:linear-gradient(180deg,#f4f8fc,#eaf1f8);}
 /* 푸터 */
 footer{background:linear-gradient(180deg,#0f2444,#081630);}
 
-@media (min-width:768px){.hero-greet{font-size:3rem;}}
+@media (min-width:768px){.hero-greet{font-size:2.7rem;}.greet-br{display:none;}}
 @media (max-width:767px){.hero{padding-bottom:10.5rem;background-position:44% bottom;}}
 
 /* ===== 찬양콘티 ===== */
@@ -538,7 +538,7 @@ footer{background:linear-gradient(180deg,#0f2444,#081630);}
   .ld-photo{width:210px;margin-bottom:0;}
   .ld-bio h3{font-size:2.2rem;}
   .ld-bio dl{grid-template-columns:1fr 1.08fr;gap:1.6rem;}
-  .ld-honor{grid-template-columns:1fr 1fr;gap:1.4rem;}
+  .ld-honor{grid-template-columns:repeat(3,1fr);gap:1.4rem;}
   .ld-honor-card{padding:1.8rem 2rem;}
   .ld-boards{grid-template-columns:1.15fr 1fr;gap:3rem;align-items:start;}
 }
@@ -634,7 +634,7 @@ function numberedNotice(t){
 <div id="home" class="page active">
   <div class="hero">
     <div class="hero-inner">
-      <p class="hero-greet">새해 복 많이 받으세요</p>
+      <p class="hero-greet">주님의 은혜가 가득한<br class="greet-br"> 새해 되세요</p>
       <p class="hero-since">SINCE 1980</p>
       <span class="hero-cross-big">✝</span>
       <h1>성현교회<span>SUNGHYUN CHURCH</span></h1>
@@ -874,6 +874,7 @@ function numberedNotice(t){
     <div class="ld-honor">
       <div class="ld-honor-card"><div class="ld-role">원로장로</div><div class="ld-name">신운식</div></div>
       <div class="ld-honor-card"><div class="ld-role">은퇴장로</div><div class="ld-name">김정수</div></div>
+      <div class="ld-honor-card"><div class="ld-role">은퇴장로</div><div class="ld-name">김문용</div></div>
     </div>
   </div>
 </section>
