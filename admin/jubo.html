@@ -900,7 +900,7 @@ const FIXED = [
   { sec: '함께 나눠요' },
   { k: 'missions', l: '선교하는 곳 — 한 줄에 하나, "지역 - 이름"', t: 'ta', rows: 3 },
   { k: 'support_orgs', l: '후원단체 — 한 줄에 하나, "단체명 - 설명"', t: 'ta', rows: 3 },
-  { k: 'intercessory', l: '중보기도 · 병환 중인 교우', t: 'ta', rows: 2 },
+  { k: 'intercessory', l: '중보기도', t: 'ta', rows: 2 },
   { sec: '주간 기도 제목' },
   { k: 'prayer_mon', l: '월' }, { k: 'prayer_tue', l: '화' }, { k: 'prayer_wed', l: '수' }, { k: 'prayer_thu', l: '목' }, { k: 'prayer_fri', l: '금' }, { k: 'prayer_sat', l: '토' }, { k: 'prayer_sun', l: '일' },
   { sec: '표지 · 교회 소개' },
@@ -1044,7 +1044,7 @@ function render() {
     <span class="h-sub tag tag-accent" style="font-size:13.9px;display:inline-block">선교하는 곳</span>
     <div style="display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.3px;line-height:1.5">${v.missions.map(mm => `<span style="white-space:nowrap"><b style="font-weight:600">${esc(mm.region)}</b> <span style="color:var(--color-neutral-700)">${esc(mm.name)}</span></span>`).join('')}</div>
     <div style="display:flex;flex-direction:column;gap:2px;font-size:12.3px;line-height:1.5;color:var(--color-neutral-700)">${v.supportOrgs.map(s => `<span><b style="font-weight:600;color:var(--color-text)">${esc(s.name)}</b>${esc(s.rest)}</span>`).join('')}</div>
-    <span class="h-sub tag tag-accent" style="font-size:13.9px;display:inline-block">중보기도 · 병환 중인 교우</span>
+    <span class="h-sub tag tag-accent" style="font-size:13.9px;display:inline-block">중보기도</span>
     <p style="font-size:12.3px;line-height:1.4;margin:0">${esc(v.intercessory)}</p>
     <span class="h-sub tag tag-accent" style="font-size:13.9px;display:inline-block">주간 기도 제목</span>
     ${v.prayers.map((p, i) => `<div class="day" style="font-size:12.3px"><b>${days[i]}</b><span>${esc(p)}</span></div>`).join('')}
@@ -1059,10 +1059,10 @@ function render() {
     <span class="tag tag-accent" style="margin-top:4px">SINCE 1980</span>
     <div style="width:32px;height:2px;background:var(--color-accent);margin:8px 0"></div>
     <p style="font-size:11.5px;line-height:1.45;color:var(--color-neutral-700);max-width:90%;margin:0">${lines(v.churchIntro).map(esc).join('<br>')}</p>
-    ${v.y27 ? `<div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--color-accent-700);margin:20px 0 0">${esc(v.faithLabel)}</div>
+    ${v.y27 ? `<div style="font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--color-accent-700);margin:10px 0 0">${esc(v.faithLabel)}</div>
     <p style="font-size:21px;font-weight:700;line-height:1.4;max-width:94%;margin:4px 0 0">"${esc(v.verseText)}"</p>
     <p style="font-size:12.5px;color:var(--color-neutral-700);margin:2px 0 0">${esc(v.verseRef)}</p>
-    <img src="${IMG.church2027}" alt="성현교회" style="width:270px;height:auto;margin:6px 0 4px">` : `<p style="font-style:italic;font-size:15px;line-height:1.5;max-width:90%;margin:34px 0 0">"${esc(v.verseText)}"</p>
+    <img src="${IMG.church2027}" alt="성현교회" style="width:270px;height:auto;margin:0 0 20px">` : `<p style="font-style:italic;font-size:15px;line-height:1.5;max-width:90%;margin:34px 0 0">"${esc(v.verseText)}"</p>
     <p style="font-size:11.5px;color:var(--color-neutral-700);text-align:right;width:90%;margin:2px 0 0">${esc(v.verseRef)}</p>
     <img src="${IMG.wreath}" alt="항상 기뻐하라 쉬지말고 기도하라 범사에 감사하라" style="width:260px;height:auto;margin:30px 0 8px">`}
     <div style="display:flex;gap:20px;width:100%;margin-top:auto;margin-bottom:16px">
@@ -1193,7 +1193,7 @@ function exportCsv() {
   add('fri_scripture', '3 주중예배(금요)', '성경', w.fri_scripture); add('fri_title', '3 주중예배(금요)', '제목', w.fri_title); add('fri_preacher', '3 주중예배(금요)', '설교자', w.fri_preacher);
   add('dawn_prayer', '3 주중예배(주간일정)', '새벽기도회', [f.dawn_schedule, f.dawn_preacher].filter(Boolean).join(' · ')); add('ss_time', '3 주중예배(주간일정)', '주일학교 예배', f.ss_time); add('ss_head', '3 주중예배(주간일정)', '주일학교 예배부장', f.ss_head);
   add('monthly_prayer', '3 주중예배(월간 대표기도자)', '날짜,1부,2부 (한 줄에 하나씩)', (m.monthly_prayer || []).map(r => [r.date, r.p1, r.p2].join(',')).join('\n'));
-  add('missions', '4 함께나눠요', '선교하는 곳', f.missions); add('support_orgs', '4 함께나눠요', '후원단체 소개', f.support_orgs); add('intercessory', '4 함께나눠요', '중보기도·병환 중인 교우', f.intercessory);
+  add('missions', '4 함께나눠요', '선교하는 곳', f.missions); add('support_orgs', '4 함께나눠요', '후원단체 소개', f.support_orgs); add('intercessory', '4 함께나눠요', '중보기도', f.intercessory);
   [['mon', '월'], ['tue', '화'], ['wed', '수'], ['thu', '목'], ['fri', '금'], ['sat', '토'], ['sun', '일']].forEach(([d, k]) => add('prayer_' + d, '4 함께나눠요', '주간기도 - ' + k, f['prayer_' + d]));
   add('notices', '4 함께나눠요', '교회/교우 소식', w.notices); add('birthdays', '4 함께나눠요', '이번 달 생일자', m.birthdays);
   if ((m.wolsak_label || '').trim()) rows.push(['', '', m.wolsak_label, m.wolsak_scripture, m.wolsak_preacher, '']);
