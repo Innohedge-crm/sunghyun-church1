@@ -760,7 +760,7 @@ function numberedNotice(t){
     }
     const prayerText = getVal('D35').trim();
     if (prayerText) {
-      html += `<div class="home-notice-card prayer"><div class="hn-head"><span class="hn-badge">중보기도</span><span class="hn-title">중보기도 및 병환 중인 교우</span></div><div class="hn-body">${escapeHtml(prayerText)}</div></div>`;
+      html += `<div class="home-notice-card prayer"><div class="hn-head"><span class="hn-badge">중보기도</span><span class="hn-title">함께 기도해 주세요</span></div><div class="hn-body">${escapeHtml(prayerText)}</div></div>`;
     }
     box.innerHTML = html || '<p style="text-align:center;color:var(--text-muted);">등록된 공지사항이 없습니다.</p>';
   } catch (e) {
@@ -1013,7 +1013,7 @@ function numberedNotice(t){
     const missionLines = lines(getVal('D33'));
     const supportLines = lines(getVal('D34'));
     let prayerBody = '';
-    if (prayerText) prayerBody += `<div class="hn-sub">병환 중인 교우</div><div class="hn-body">${escapeHtml(prayerText)}</div>`;
+    if (prayerText) prayerBody += `<div class="hn-sub">중보기도</div><div class="hn-body">${escapeHtml(prayerText)}</div>`;
     if (missionLines.length) prayerBody += `<div class="hn-sub">해외 선교지</div><div class="hn-body">${missionLines.map(escapeHtml).join('<br>')}</div>`;
     if (supportLines.length) prayerBody += `<div class="hn-sub">후원단체</div><div class="hn-body">${supportLines.map(escapeHtml).join('<br>')}</div>`;
     if (prayerBody) html += card('prayer', '중보기도', '함께 기도해 주세요', prayerBody);
